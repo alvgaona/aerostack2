@@ -24,6 +24,7 @@ include_directories(
 )
 
 add_library(${PROJECT_NAME} SHARED src/swarmlink.cpp src/swarmlink_client.cpp)
+set_target_properties(${PROJECT_NAME} PROPERTIES WINDOWS_EXPORT_ALL_SYMBOLS ON)
 ament_target_dependencies(${PROJECT_NAME} ${DEPENDENCIES})
 
 add_executable(swarmlink_node src/swarmlink_node.cpp)
