@@ -63,6 +63,9 @@ target_include_directories(${PROJECT_NAME} PUBLIC
   ${TF2_INCLUDE_DIR}
 )
 target_link_libraries(${PROJECT_NAME} ekf Eigen3::Eigen)
+if(TARGET tf2::tf2)
+  target_link_libraries(${PROJECT_NAME} tf2::tf2)
+endif()
 
 install(
   TARGETS ${PROJECT_NAME}

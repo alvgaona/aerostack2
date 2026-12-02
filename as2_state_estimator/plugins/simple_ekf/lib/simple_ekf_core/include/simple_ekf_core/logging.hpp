@@ -71,8 +71,12 @@ public:
   {
   }
 
+#if defined(__GNUC__) || defined(__clang__)
   void log(LogLevel level, const char * format, ...) const
   __attribute__((format(printf, 3, 4)));
+#else
+  void log(LogLevel level, const char * format, ...) const;
+#endif
 
 private:
   LogSink sink_;

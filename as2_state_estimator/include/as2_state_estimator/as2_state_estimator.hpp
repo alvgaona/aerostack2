@@ -66,6 +66,17 @@
 
 #include "as2_state_estimator/plugin_base.hpp"
 #include "as2_state_estimator/robot_state.hpp"
+
+// Exporting every symbol from the Windows DLL leaves out static data members, so instance_ is
+// exported and imported explicitly
+#if defined(_WIN32) && defined(AS2_STATE_ESTIMATOR_BUILDING_LIBRARY)
+#define AS2_STATE_ESTIMATOR_DATA __declspec(dllexport)
+#elif defined(_WIN32)
+#define AS2_STATE_ESTIMATOR_DATA __declspec(dllimport)
+#else
+#define AS2_STATE_ESTIMATOR_DATA
+#endif
+
 namespace as2_state_estimator
 {
 
@@ -108,7 +119,7 @@ public:
     return instance_;
   }
 
-  static StateEstimator::SharedPtr instance_;
+  AS2_STATE_ESTIMATOR_DATA static StateEstimator::SharedPtr instance_;
 
 protected:
   /**

@@ -14,6 +14,13 @@ endif()
 
 set(CMAKE_CXX_BUILD_TYPE RelWithDebInfo)
 
+if(MSVC)
+  add_compile_definitions(_USE_MATH_DEFINES)
+  add_compile_options(/bigobj)
+endif()
+
+set(CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS ON)
+
 
 # find dependencies
 set(PROJECT_DEPENDENCIES
@@ -39,14 +46,9 @@ endforeach()
 
 
 # Create plugin base library
-set(PLUGIN_BASE_FILES
-  include/${PROJECT_NAME}/plugin_base.hpp
-)
-add_library(${PROJECT_NAME}_plugin_base SHARED ${PLUGIN_BASE_FILES})
-# Specify the language for the target as C++ (as it is a header only library)
-set_target_properties(${PROJECT_NAME}_plugin_base PROPERTIES LINKER_LANGUAGE CXX)
-ament_target_dependencies(${PROJECT_NAME}_plugin_base ${PROJECT_DEPENDENCIES})
-target_include_directories(${PROJECT_NAME}_plugin_base PUBLIC
+add_library(${PROJECT_NAME}_plugin_base INTERFACE)
+ament_target_dependencies(${PROJECT_NAME}_plugin_base INTERFACE ${PROJECT_DEPENDENCIES})
+target_include_directories(${PROJECT_NAME}_plugin_base INTERFACE
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
   $<INSTALL_INTERFACE:include>
 )
@@ -66,6 +68,7 @@ target_include_directories(${PROJECT_NAME} PUBLIC
   $<INSTALL_INTERFACE:include>
 )
 target_link_libraries(${PROJECT_NAME} ${PROJECT_NAME}_plugin_base)
+target_compile_definitions(${PROJECT_NAME} PRIVATE AS2_STATE_ESTIMATOR_BUILDING_LIBRARY)
 
 
 # Create executable
