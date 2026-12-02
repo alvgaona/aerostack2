@@ -92,7 +92,8 @@ set(SOURCE_CPP_FILES
     src/utils/gps_utils.cpp)
 
 # Create the library
-add_library(${PROJECT_NAME} STATIC ${SOURCE_CPP_FILES})
+add_library(${PROJECT_NAME} SHARED ${SOURCE_CPP_FILES})
+set_target_properties(${PROJECT_NAME} PROPERTIES WINDOWS_EXPORT_ALL_SYMBOLS ON)
 target_link_libraries(${PROJECT_NAME}
   yaml-cpp::yaml-cpp
   GeographicLib::GeographicLib
