@@ -14,6 +14,8 @@ endif()
 
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
+set(CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS ON)
+
 # find dependencies
 set(PROJECT_DEPENDENCIES
   ament_cmake
@@ -37,16 +39,14 @@ include_directories(
 )
 
 ###### PLUGIN BASE LIBRARY ######
-add_library(${PROJECT_NAME}_base SHARED include/${PROJECT_NAME}/plugin_base.hpp)
-set_target_properties(${PROJECT_NAME}_base PROPERTIES LINKER_LANGUAGE CXX)
-ament_target_dependencies(${PROJECT_NAME}_base ${PROJECT_DEPENDENCIES})
+add_library(${PROJECT_NAME}_base INTERFACE)
+ament_target_dependencies(${PROJECT_NAME}_base INTERFACE ${PROJECT_DEPENDENCIES})
 
 install(
   DIRECTORY include/
   DESTINATION include
 )
 
-ament_export_libraries(${PROJECT_NAME}_base)
 ament_export_targets(export_${PROJECT_NAME}_base)
 ament_export_include_directories(include)
 

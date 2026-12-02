@@ -35,8 +35,8 @@
 #ifndef AS2_MAP_SERVER__MAP_SERVER_HPP_
 #define AS2_MAP_SERVER__MAP_SERVER_HPP_
 
-#include <filesystem>
 #include <memory>
+#include <string>
 #include <pluginlib/class_loader.hpp>
 
 #include <rclcpp/rclcpp.hpp>
@@ -61,7 +61,7 @@ public:
   CallbackReturn on_shutdown(const rclcpp_lifecycle::State &) override;
 
 private:
-  std::filesystem::path plugin_name_;
+  std::string plugin_name_;
   std::shared_ptr<pluginlib::ClassLoader<as2_map_server_plugin_base::MapServerBase>>
   loader_;
   std::shared_ptr<as2_map_server_plugin_base::MapServerBase> plugin_ptr_;
