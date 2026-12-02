@@ -11,6 +11,8 @@ if(NOT CMAKE_BUILD_TYPE)
   set(CMAKE_BUILD_TYPE Release)
 endif()
 
+set(CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS ON)
+
 set(PROJECT_DEPENDENCIES
   ament_cmake
   ament_cmake_ros
@@ -41,15 +43,10 @@ include_directories(
 
 set(FILES_NAME as2_behaviors_object_perception)
 
-set(PLUGIN_BASE_FILES
-  include/${PROJECT_NAME}/detection_plugin_base.hpp
-)
+add_library(detection_plugin_base INTERFACE)
+ament_target_dependencies(detection_plugin_base INTERFACE ${PROJECT_DEPENDENCIES})
 
-add_library(detection_plugin_base SHARED ${PLUGIN_BASE_FILES})
-set_target_properties(detection_plugin_base PROPERTIES LINKER_LANGUAGE CXX)
-ament_target_dependencies(detection_plugin_base ${PROJECT_DEPENDENCIES})
-
-target_include_directories(detection_plugin_base PUBLIC
+target_include_directories(detection_plugin_base INTERFACE
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
   $<INSTALL_INTERFACE:include>
 )
@@ -166,7 +163,7 @@ install(
 pluginlib_export_plugin_description_file(${PROJECT_NAME} plugins.xml)
 
 ament_export_include_directories(include)
-ament_export_libraries(detection_plugin_base img_preprocessing)
+ament_export_libraries(img_preprocessing)
 ament_export_targets(export_${PROJECT_NAME} HAS_LIBRARY_TARGET)
 ament_export_dependencies(
   rclcpp
