@@ -17,13 +17,8 @@ include_directories(
 )
 
 # Create plugin base library
-set(PLUGIN_BASE_FILES
-  include/${SUBPROJECT_NAME}/${SUBPROJECT_NAME}_plugin_base.hpp
-)
-
-add_library(${SUBPROJECT_NAME}_plugin_base SHARED ${PLUGIN_BASE_FILES})
-set_target_properties(${SUBPROJECT_NAME}_plugin_base PROPERTIES LINKER_LANGUAGE CXX)
-ament_target_dependencies(${SUBPROJECT_NAME}_plugin_base ${SUBPROJECT_DEPENDENCIES})
+add_library(${SUBPROJECT_NAME}_plugin_base INTERFACE)
+ament_target_dependencies(${SUBPROJECT_NAME}_plugin_base INTERFACE ${SUBPROJECT_DEPENDENCIES})
 
 # Create main behavior library
 set(BEHAVIOR_SOURCE_FILES
