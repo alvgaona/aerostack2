@@ -37,7 +37,11 @@ endforeach()
 # time so colcon never indexes any nested package.xml files as ROS packages
 # and so the ament file-walking linters (cpplint, uncrustify, ...) skip the
 # vendored sources.
-set(_THIRDPARTIES_DIR ${CMAKE_CURRENT_SOURCE_DIR}/thirdparties)
+if(WIN32)
+  set(_THIRDPARTIES_DIR ${CMAKE_BINARY_DIR}/_deps)
+else()
+  set(_THIRDPARTIES_DIR ${CMAKE_CURRENT_SOURCE_DIR}/thirdparties)
+endif()
 file(MAKE_DIRECTORY ${_THIRDPARTIES_DIR})
 file(WRITE ${_THIRDPARTIES_DIR}/AMENT_IGNORE "")
 
