@@ -15,6 +15,8 @@ endif()
 # set fPIC to ON by default
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
+set(CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS ON)
+
 # find dependencies
 set(PROJECT_DEPENDENCIES
   ament_cmake
@@ -44,29 +46,20 @@ else()
   fetchcontent_declare(
     pid_controller
     GIT_REPOSITORY https://github.com/RPS98/pid_controller.git
-    GIT_TAG v1.0
+    GIT_TAG 11e9cbefb287047b52279b1ec65b46c4e0b9b46a
     SOURCE_DIR ${LOCAL_PID_SRC}
   )
   fetchcontent_makeavailable(pid_controller)
 endif()
 set(PID_CONTROLLER_INCLUDE_DIR ${AS2_MC_THIRDPARTIES_DIR}/pid_controller/include)
-# Rename library to avoid name collision with other packages that may use the same library name
-set_target_properties(pid_controller PROPERTIES OUTPUT_NAME as2_pid_controller)
 
 include_directories(
   include
 )
 
-set(PLUGIN_BASE_FILES
-  include/${PROJECT_NAME}/controller_base.hpp
-)
-
 # Create plugin base library
-add_library(${PROJECT_NAME}_plugin_base SHARED ${PLUGIN_BASE_FILES})
-
-# Specify the language for the target as C++ (as it is a header only library)
-set_target_properties(${PROJECT_NAME}_plugin_base PROPERTIES LINKER_LANGUAGE CXX)
-ament_target_dependencies(${PROJECT_NAME}_plugin_base ${PROJECT_DEPENDENCIES})
+add_library(${PROJECT_NAME}_plugin_base INTERFACE)
+ament_target_dependencies(${PROJECT_NAME}_plugin_base INTERFACE ${PROJECT_DEPENDENCIES})
 
 # Create as2_motion_controller library
 set(SOURCE_CPP_FILES
