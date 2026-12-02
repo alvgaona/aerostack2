@@ -6,7 +6,9 @@ name = "aerostack2"
 platforms = [
   { platform = "linux-64", glibc = "2.34" },
   { platform = "linux-aarch64", glibc = "2.34" },
-  "osx-arm64"
+  { platform = "win-64" },
+  # ros2-ros-workspace for osx-arm64 requires macOS 14.
+  { name = "osx-arm64-macos-14", platform = "osx-arm64", macos = "14.0" },
 ]
 version = "1.1.3"
 
@@ -28,6 +30,8 @@ ros-jazzy-ros2pkg = ">=0.32.8,<0.33"
 
 [feature.humble]
 channels = ["robostack-humble"]
+# No win-64: conda-forge disabled Gazebo Fortress on Windows, so Humble has no ros-gz there.
+platforms = ["linux-64-glibc-2-34", "linux-aarch64-glibc-2-34", "osx-arm64-macos-14"]
 
 [feature.humble.dependencies]
 ros-humble-ros2cli = ">=0.18.17,<0.19"
