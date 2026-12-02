@@ -7,6 +7,10 @@ if(NOT CMAKE_CXX_STANDARD)
   set(CMAKE_CXX_STANDARD 17)
 endif()
 
+if(MSVC)
+  add_compile_definitions(_USE_MATH_DEFINES NOMINMAX)
+endif()
+
 # IGNITION FORTRESS --> ROS2 GALACTIC
 # find_package(gz-gazebo6 REQUIRED)
 # set(IGN_GAZEBO_VER ${gz-gazebo6_VERSION_MAJOR})
