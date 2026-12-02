@@ -15,8 +15,9 @@ endif()
 #set fPIC to ON by default
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
-# add -Wall -Wextra -pedantic
-set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -Wextra -pedantic")
+if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+  set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -Wextra -pedantic")
+endif()
 
 # find dependencies
 set(PROJECT_DEPENDENCIES
@@ -55,6 +56,7 @@ set(SOURCE_CPP_FILES
 )
 
 add_library(${PROJECT_NAME} ${SOURCE_CPP_FILES})
+set_target_properties(${PROJECT_NAME} PROPERTIES WINDOWS_EXPORT_ALL_SYMBOLS ON)
 target_include_directories(${PROJECT_NAME}
   PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
