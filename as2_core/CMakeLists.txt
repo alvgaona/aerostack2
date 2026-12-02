@@ -15,8 +15,13 @@ endif()
 # set fPIC to ON by default
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
-# add -Wall -Wextra -pedantic
-add_compile_options(-Wall -Wextra -pedantic)
+if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+  add_compile_options(-Wall -Wextra -pedantic)
+endif()
+
+if(MSVC)
+  add_compile_definitions(_USE_MATH_DEFINES)
+endif()
 
 # set a define with the system env variable ROS_DISTRO
 set(ROS_DISTRO $ENV{ROS_DISTRO})
