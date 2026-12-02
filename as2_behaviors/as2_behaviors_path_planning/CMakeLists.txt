@@ -12,6 +12,8 @@ if(NOT CMAKE_BUILD_TYPE)
   set(CMAKE_BUILD_TYPE Release)
 endif()
 
+set(CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS ON)
+
 # Set fPIC to ON by default
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
@@ -46,15 +48,8 @@ include_directories(
 )
 
 ##  Create plugin base library
-set(PLUGIN_BASE_FILES
-  include/${PROJECT_NAME}/path_planner_plugin_base.hpp
-)
-
-add_library(${PROJECT_NAME}_plugin_base SHARED ${PLUGIN_BASE_FILES})
-
-# Specify the language for the target as C++ (as it is a header only library)
-set_target_properties(${PROJECT_NAME}_plugin_base PROPERTIES LINKER_LANGUAGE CXX)
-ament_target_dependencies(${PROJECT_NAME}_plugin_base ${PROJECT_DEPENDENCIES})
+add_library(${PROJECT_NAME}_plugin_base INTERFACE)
+ament_target_dependencies(${PROJECT_NAME}_plugin_base INTERFACE ${PROJECT_DEPENDENCIES})
 
 install(
   DIRECTORY include/
@@ -62,7 +57,6 @@ install(
 )
 
 ament_export_include_directories(include)
-ament_export_libraries(${PROJECT_NAME}_plugin_base)
 ament_export_targets(${PROJECT_NAME}_plugin_base)
 
 # Library for composing the behavior
@@ -73,15 +67,8 @@ ament_target_dependencies(path_planner_component ${PROJECT_DEPENDENCIES})
 rclcpp_components_register_nodes(path_planner_component "PathPlannerBehavior")
 
 # Common libraries
-add_library(path_planner_common SHARED
-  common/include/cell_node.hpp
-  common/include/graph_searcher.hpp
-  common/include/utils.hpp
-)
-
-# Specify the language for the target as C++ (as it is a header only library)
-set_target_properties(path_planner_common PROPERTIES LINKER_LANGUAGE CXX)
-ament_target_dependencies(path_planner_common ${PROJECT_DEPENDENCIES})
+add_library(path_planner_common INTERFACE)
+ament_target_dependencies(path_planner_common INTERFACE ${PROJECT_DEPENDENCIES})
 
 install(
   DIRECTORY common/include
