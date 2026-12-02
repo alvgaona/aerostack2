@@ -41,7 +41,11 @@ set(SOURCE_CPP_FILES
 
 add_executable(${PROJECT_NAME}_node src/alphanumeric_viewer_node.cpp ${SOURCE_CPP_FILES})
 ament_target_dependencies(${PROJECT_NAME}_node ${PROJECT_DEPENDENCIES})
-target_link_libraries(${PROJECT_NAME}_node ncurses)
+if(WIN32)
+  target_link_libraries(${PROJECT_NAME}_node pdcurses)
+else()
+  target_link_libraries(${PROJECT_NAME}_node ncurses)
+endif()
 
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)
