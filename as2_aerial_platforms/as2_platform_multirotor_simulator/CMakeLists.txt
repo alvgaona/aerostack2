@@ -38,8 +38,8 @@ else()
   include(FetchContent)
   fetchcontent_declare(
     multirotor_simulator
-    GIT_REPOSITORY https://github.com/RPS98/multirotor_simulator.git
-    GIT_TAG v2.0
+    GIT_REPOSITORY E:/git/multirotor_simulator
+    GIT_TAG 5d112665335a43a788ffb6217ea3238380376a68
   )
   fetchcontent_makeavailable(multirotor_simulator)
 endif()
